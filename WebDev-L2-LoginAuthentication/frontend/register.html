@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Account — AUTHENTIQ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-split-wrapper">
+    <!-- Left Branding Showcase Panel -->
+    <div class="auth-branding-panel">
+      <div class="brand-header">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">AUTHENTIQ</div>
+      </div>
+
+      <div class="brand-hero-content">
+        <div class="brand-tagline-badge">ELEGANT ACCESS MANAGEMENT</div>
+        <h1 class="brand-hero-title">
+          Your identity.<br>
+          <em>Your space.</em><br>
+          Your control.
+        </h1>
+        <p class="brand-hero-desc">
+          Join thousands of professionals securing their digital workspace with cryptographic precision and thoughtful interface aesthetics.
+        </p>
+
+        <ul class="brand-feature-list">
+          <li class="brand-feature-item">
+            <span class="brand-feature-check">✓</span>
+            Cryptographic PBKDF2-SHA512 password protection
+          </li>
+          <li class="brand-feature-item">
+            <span class="brand-feature-check">✓</span>
+            Zero tracking, zero plain-text storage
+          </li>
+          <li class="brand-feature-item">
+            <span class="brand-feature-check">✓</span>
+            Server-side SQLite session management
+          </li>
+        </ul>
+      </div>
+
+      <div class="brand-footer">
+        &copy; 2026 AUTHENTIQ. Oasis Infobyte Internship — Level 2 Task 4.
+      </div>
+    </div>
+
+    <!-- Right Registration Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container">
+        
+        <div class="auth-form-header">
+          <h2>Create your account</h2>
+          <p>Begin your journey with a modern authentication platform.</p>
+        </div>
+
+        <!-- Notification Banner -->
+        <div id="registerAlert" class="form-alert" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <!-- Full Name -->
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name</label>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="fullName" 
+                class="form-control" 
+                placeholder="e.g. Eleanor Vance" 
+                required 
+                autocomplete="name"
+              >
+            </div>
+            <div id="fullNameError" class="form-error"></div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <div class="input-wrapper">
+              <input 
+                type="email" 
+                id="email" 
+                class="form-control" 
+                placeholder="name@domain.com" 
+                required 
+                autocomplete="email"
+              >
+            </div>
+            <div id="emailError" class="form-error"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrapper">
+              <input 
+                type="password" 
+                id="password" 
+                class="form-control" 
+                placeholder="Min. 8 characters" 
+                required 
+                autocomplete="new-password"
+              >
+              <button type="button" class="password-toggle-btn" data-target="password" aria-label="Toggle password visibility">
+                👁️
+              </button>
+            </div>
+            
+            <!-- Real-time Password Strength Indicator -->
+            <div class="strength-meter-wrap" id="strengthMeter" data-score="0">
+              <div class="strength-bar">
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+              </div>
+              <div class="strength-label">
+                <span id="strengthScoreText">Strength: Min 8 chars, uppercase, lowercase & number</span>
+              </div>
+            </div>
+            <div id="passwordError" class="form-error"></div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm Password</label>
+            <div class="input-wrapper">
+              <input 
+                type="password" 
+                id="confirmPassword" 
+                class="form-control" 
+                placeholder="Re-enter password" 
+                required 
+                autocomplete="new-password"
+              >
+              <button type="button" class="password-toggle-btn" data-target="confirmPassword" aria-label="Toggle password visibility">
+                👁️
+              </button>
+            </div>
+            <div id="confirmPasswordError" class="form-error"></div>
+          </div>
+
+          <!-- Terms acceptance -->
+          <div class="form-options-row">
+            <label class="checkbox-label" for="termsAccept">
+              <input type="checkbox" id="termsAccept" required>
+              <span>I agree to the <a href="#">Terms of Service</a> &amp; <a href="#">Privacy Policy</a></span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-full btn-lg">
+            Create Account
+          </button>
+        </form>
+
+        <div class="form-footer-switch">
+          Already have an account? <a href="login.html">Sign In</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

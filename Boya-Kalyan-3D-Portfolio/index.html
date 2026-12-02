@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boya Kalyan — Creative Developer &amp; AI Engineer | Official Portfolio</title>
+  <meta name="description" content="Official personal portfolio of Boya Kalyan — B.Tech Computer Science Engineering (AI &amp; ML) at Sathyabama University (2025–2029). Minimalist luxury editorial design, 3D interactive systems, and machine learning architectures." />
+  <meta name="theme-color" content="#FAFAF8" />
+
+  <!-- Preconnect to Font CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Google Fonts: Sora (Luxury Editorial Display), Space Grotesk (Tech Editorial), Plus Jakarta Sans (Body), JetBrains Mono (Specs) -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading light-theme">
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================
+       0. PURE BLACK CINEMATIC INTRO EXPERIENCE
+       (The ONLY dark element on the website; fades into pure light)
+       ======================================================== -->
+  <div id="cinematicIntro" class="cinematic-intro" role="dialog" aria-modal="true" aria-label="Cinematic Title Introduction">
+    <!-- Skip Intro Button (Top Right) -->
+    <button type="button" id="skipIntroBtn" class="intro-skip-btn" aria-label="Skip cinematic introduction">
+      <span>SKIP INTRO</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="5 4 15 12 5 20 5 4"></polygon>
+        <line x1="19" y1="4" x2="19" y2="20"></line>
+      </svg>
+    </button>
+
+    <!-- Stage for the 4-Scene Choreography -->
+    <div class="intro-stage">
+      <!-- SCENE 1: PURE BLACK SCREEN (Minimal void) -->
+      <div class="intro-scene scene-black" id="introScene1" aria-hidden="true">
+        <div class="scene-1-dot"></div>
+      </div>
+
+      <!-- SCENE 2: NAME APPEARS IN CENTER (Blur to sharp focus, pure white, 3D perspective) -->
+      <div class="intro-scene scene-name" id="introScene2">
+        <div class="intro-name-wrapper">
+          <p class="intro-label">PORTFOLIO // 2026</p>
+          <h1 class="intro-name" id="introName">
+            <span class="intro-word word-boya">
+              <span class="intro-char">B</span><span class="intro-char">O</span><span class="intro-char">Y</span><span class="intro-char">A</span>
+            </span>
+            <span class="intro-word word-kalyan">
+              <span class="intro-char">K</span><span class="intro-char">A</span><span class="intro-char">L</span><span class="intro-char">Y</span><span class="intro-char">A</span><span class="intro-char">N</span>
+            </span>
+          </h1>
+          <p class="intro-meta">B.TECH CSE (AI &amp; ML) &middot; SATHYABAMA UNIVERSITY</p>
+        </div>
+      </div>
+
+      <!-- SCENE 3 & 4: NAME SCALE & SOFT WHITE LIGHT TRANSITION INTO THE WHITE PORTFOLIO -->
+      <div class="intro-scene scene-transition" id="introScene3" aria-hidden="true">
+        <div class="white-light-flare"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LIGHT 3D WEBGL AMBIENT CANVAS ===== -->
+  <canvas id="webgl-canvas" class="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== CUSTOM EDITORIAL CURSOR ===== -->
+  <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ===== GLOBAL NAVIGATION HEADER ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <a href="#hero" class="brand-badge" aria-label="Boya Kalyan — Home">
+        <span class="badge-icon">BK</span>
+        <span class="badge-name">BOYA <span class="text-gold">KALYAN</span></span>
+      </a>
+
+      <!-- Desktop Floating Nav Capsule (Clean Light White) -->
+      <nav class="nav-capsule" aria-label="Primary site navigation">
+        <ul class="nav-menu" id="primaryNavList">
+          <li><a href="#hero" class="nav-item is-active" aria-current="true">Home</a></li>
+          <li><a href="#about" class="nav-item">About</a></li>
+          <li><a href="#skills" class="nav-item">Skills</a></li>
+          <li><a href="#projects" class="nav-item">Projects</a></li>
+          <li><a href="#certifications" class="nav-item">Certs</a></li>
+          <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Tools & Audio Toggle -->
+      <div class="header-utilities">
+        <button type="button" id="replayIntroBtn" class="utility-pill" aria-label="Replay opening cinematic introduction" title="Replay Opening Title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 4v6h6"></path>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>REPLAY INTRO</span>
+        </button>
+
+        <button type="button" id="audioToggleBtn" class="utility-pill audio-pill" aria-label="Toggle ambient subtle audio" aria-pressed="false" title="Toggle audio sound FX">
+          <span class="audio-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="audio-label">FX: OFF</span>
+        </button>
+
+        <a href="#contact" class="btn-primary-compact">
+          <span>CONNECT</span>
+        </a>
+
+        <!-- Mobile Drawer Toggle -->
+        <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Open mobile navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-box" aria-hidden="true">
+            <span class="hamburger-inner"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAVIGATION DRAWER (<dialog>) ===== -->
+  <dialog id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-container">
+      <div class="drawer-top">
+        <div class="drawer-brand">
+          <span class="brand-icon">BK</span>
+          <span class="brand-name">BOYA <span class="text-gold">KALYAN</span></span>
+        </div>
+        <button type="button" id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close navigation menu" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Mobile navigation links">
+        <ul class="drawer-menu">
+          <li><a href="#hero" class="drawer-item"><span class="drawer-num">00</span> Home</a></li>
+          <li><a href="#about" class="drawer-item"><span class="drawer-num">01</span> About Me</a></li>
+          <li><a href="#skills" class="drawer-item"><span class="drawer-num">02</span> Technical Skills</a></li>
+          <li><a href="#projects" class="drawer-item"><span class="drawer-num">03</span> Selected Projects</a></li>
+          <li><a href="#certifications" class="drawer-item"><span class="drawer-num">04</span> Certifications</a></li>
+          <li><a href="#contact" class="drawer-item"><span class="drawer-num">05</span> Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="drawer-footer">
+        <span class="drawer-coord">SATHYABAMA UNIVERSITY &middot; CHENNAI</span>
+        <div class="drawer-social-row">
+          <a href="https://github.com/boyakalyan" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/boya-kalyan-0222973b8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:boyakalyan09@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+
+    <!-- ========================================================
+         HERO SECTION: EDITORIAL LUXURY COMPOSITION WITH 3D PORTRAIT
+         ======================================================== -->
+    <section class="hero-section" id="hero" tabindex="-1">
+      <div class="container hero-container">
+        <!-- Left: Editorial Content -->
+        <div class="hero-content-col">
+          <div class="hero-eyebrow gsap-fade">
+            <span class="gold-line" aria-hidden="true"></span>
+            <span class="eyebrow-text">HELLO, I&apos;M</span>
+          </div>
+
+          <h1 class="hero-headline gsap-fade">
+            <span class="name-first">BOYA</span>
+            <span class="name-last">KALYAN</span>
+          </h1>
+
+          <!-- Kinetic Dynamic Role Rotator -->
+          <div class="role-rotator-wrapper gsap-fade" aria-label="Dynamic roles: AI/ML Enthusiast, AI Engineer, Web Developer, Software Engineer">
+            <span class="rotator-arrow" aria-hidden="true">&rarr;</span>
+            <span id="kineticRole" class="kinetic-role-text">AI/ML Enthusiast</span>
+            <span class="role-caret" aria-hidden="true"></span>
+          </div>
+
+          <!-- Academic Affiliation Badge -->
+          <div class="hero-academic-pill gsap-fade">
+            <span class="gold-bullet" aria-hidden="true">&bull;</span>
+            <div class="academic-text">
+              <strong>B.Tech &mdash; Computer Science Engineering (AI &amp; ML)</strong>
+              <span>Sathyabama University &middot; 2025&ndash;2029 (Currently Pursuing)</span>
+            </div>
+          </div>
+
+          <!-- Introduction Paragraph -->
+          <p class="hero-paragraph gsap-fade">
+            Passionate about <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong> and <strong>Web Development</strong>.
+            I enjoy exploring new technologies and building meaningful projects.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="hero-actions-row gsap-fade">
+            <a href="#projects" class="btn-charcoal">
+              <span>EXPLORE MY WORK</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn-outline">
+              <span>CONTACT ME</span>
+            </a>
+          </div>
+
+          <!-- Verified Social Links -->
+          <div class="hero-socials-row gsap-fade">
+            <a href="https://github.com/boyakalyan" target="_blank" rel="noopener noreferrer" class="social-link-pill" aria-label="Visit Boya Kalyan GitHub Profile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>github.com/boyakalyan</span>
+            </a>
+            <a href="https://www.linkedin.com/in/boya-kalyan-0222973b8" target="_blank" rel="noopener noreferrer" class="social-link-pill" aria-label="Visit Boya Kalyan LinkedIn Profile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Primary Visual Asset — Authentic Portrait (Black Shirt Contrast on White) -->
+        <div class="hero-portrait-col">
+          <div class="portrait-stage" id="portraitStage">
+            <!-- Decorative Subtle Architectural Silver & Gold Frame Backing -->
+            <div class="frame-accent-layer frame-accent-bg" aria-hidden="true"></div>
+            <div class="frame-accent-layer frame-accent-gold" aria-hidden="true"></div>
+
+            <!-- Authentic Portrait Container (Strictly Untouched Face & Natural Identity) -->
+            <div class="portrait-card" id="portraitCard">
+              <img
+                src="assets/kalyan-profile.jpg"
+                alt="Portrait photograph of Boya Kalyan, B.Tech CSE AI and ML scholar at Sathyabama University"
+                class="portrait-img"
+                id="kalyanPortrait"
+                width="770"
+                height="975"
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
+              />
+              <!-- Subtle Light Reflection Sheen (Moves on 3D Tilt) -->
+              <div class="portrait-sheen" id="portraitSheen" aria-hidden="true"></div>
+            </div>
+
+            <!-- Floating Subtle Editorial Badge -->
+            <div class="portrait-floating-tag">
+              <span class="tag-gold-dot"></span>
+              <span>BOYA KALYAN &middot; CHENNAI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a href="#about" class="scroll-invite" aria-label="Scroll down to About section">
+        <span class="scroll-track">
+          <span class="scroll-ball"></span>
+        </span>
+        <span class="scroll-label">SCROLL TO DISCOVER</span>
+      </a>
+    </section>
+
+    <!-- ===== REFINED KINETIC MARQUEE STRIP ===== -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ARTIFICIAL INTELLIGENCE &bull; MACHINE LEARNING &bull; WEB ARCHITECTURE &bull; THREE.JS &bull; GSAP &bull; PYTHON &bull; REACT &bull; SATHYABAMA UNIVERSITY &bull; </span>
+        <span>ARTIFICIAL INTELLIGENCE &bull; MACHINE LEARNING &bull; WEB ARCHITECTURE &bull; THREE.JS &bull; GSAP &bull; PYTHON &bull; REACT &bull; SATHYABAMA UNIVERSITY &bull; </span>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         SECTION 01: ABOUT ME — EDITORIAL DOSSIER & JOURNEY
+         ======================================================== -->
+    <section class="section about-section" id="about" tabindex="-1">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header-block gsap-reveal">
+          <div class="section-meta">
+            <span class="meta-num">01</span>
+            <span class="meta-slash">/</span>
+            <span class="meta-title">IDENTITY &amp; VISION</span>
+          </div>
+          <h2 class="section-heading">Engineering Intelligence with <span class="text-gold">Intent &amp; Depth</span></h2>
+          <p class="section-subtext">
+            A focused look into my academic journey, passion for artificial intelligence, and commitment to building intuitive web software.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Editorial Identity Dossier -->
+          <div class="about-dossier-card luxury-card gsap-reveal" data-tilt>
+            <div class="dossier-top">
+              <span class="dossier-tag">SCHOLAR PROFILE</span>
+              <span class="dossier-status-badge">CURRENTLY PURSUING</span>
+            </div>
+
+            <div class="dossier-author-row">
+              <div class="dossier-avatar">
+                <img src="assets/kalyan-profile.jpg" alt="Boya Kalyan portrait thumbnail" width="70" height="70" loading="lazy" />
+              </div>
+              <div>
+                <h3 class="dossier-name">BOYA KALYAN</h3>
+                <p class="dossier-role">B.Tech CSE (AI &amp; ML) Scholar</p>
+              </div>
+            </div>
+
+            <div class="dossier-specs-list">
+              <div class="spec-row">
+                <span class="spec-label">Degree</span>
+                <span class="spec-value">B.Tech &ndash; Computer Science &amp; Engineering (AI &amp; ML)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">University</span>
+                <span class="spec-value">Sathyabama University, Chennai</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Tenure</span>
+                <span class="spec-value">2025 &ndash; 2029</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Status</span>
+                <span class="spec-value text-gold">Undergraduate Student</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Internship</span>
+                <span class="spec-value">OASIS INFOBYTE &middot; Web Development &amp; Designing</span>
+              </div>
+            </div>
+
+            <!-- Minimalist Academic Terminal -->
+            <div class="dossier-terminal">
+              <div class="term-header">
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+                <span class="term-title">kalyan@sathyabama:~$</span>
+              </div>
+              <div class="term-body">
+                <p><span class="term-prompt">$</span> <span class="term-cmd">cat goals.ai</span></p>
+                <p class="term-out">&rarr; Architect clean, intelligent full-stack tools.</p>
+                <p class="term-out">&rarr; Master real-world machine learning systems.</p>
+                <p><span class="term-prompt">$</span> <span class="term-cursor"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual Roadmap Timeline -->
+          <div class="about-narrative-col gsap-reveal">
+            <h3 class="narrative-heading">Academic Mindset &amp; Technical Aspiration</h3>
+            <p class="narrative-body">
+              My engineering education at <strong>Sathyabama University</strong> is rooted in deliberate practice, mathematical curiosity,
+              and craftsmanship. Rather than viewing machine learning and web development as separate domains, I look at how modern AI models
+              can be integrated cleanly into web interfaces to solve everyday challenges for students, developers, and institutions.
+            </p>
+
+            <div class="roadmap-stepper">
+              <!-- Step 01 -->
+              <div class="stepper-item">
+                <div class="stepper-bullet">
+                  <span class="bullet-dot"></span>
+                  <span class="bullet-line"></span>
+                </div>
+                <div class="stepper-card luxury-card" data-tilt>
+                  <span class="stepper-period">2025 &middot; FOUNDATIONS</span>
+                  <h4 class="stepper-title">Algorithms, OOP &amp; Core Architecture</h4>
+                  <p class="stepper-desc">
+                    Established disciplined fundamentals in <strong>Python</strong>, <strong>Java</strong>, Data Structures,
+                    and Object-Oriented Principles while beginning the specialized AI &amp; ML curriculum.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 02 -->
+              <div class="stepper-item">
+                <div class="stepper-bullet">
+                  <span class="bullet-dot"></span>
+                  <span class="bullet-line"></span>
+                </div>
+                <div class="stepper-card luxury-card" data-tilt>
+                  <span class="stepper-period">2025&ndash;2026 &middot; PRACTICAL SYSTEMS</span>
+                  <h4 class="stepper-title">Interactive Web Systems &amp; Applied AI</h4>
+                  <p class="stepper-desc">
+                    Engineered projects such as <em>SIST Hub</em> and architected <em>CampusGPT</em> &mdash; connecting React and Firebase
+                    with predictive algorithms to streamline academic life and career development.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 03 -->
+              <div class="stepper-item">
+                <div class="stepper-bullet">
+                  <span class="bullet-dot"></span>
+                  <span class="bullet-line"></span>
+                </div>
+                <div class="stepper-card luxury-card" data-tilt>
+                  <span class="stepper-period">2026&ndash;2029 &middot; ADVANCED SCALE</span>
+                  <h4 class="stepper-title">Autonomous Agents &amp; Cloud Systems</h4>
+                  <p class="stepper-desc">
+                    Deepening mastery across neural architectures, natural language processing, performant web microservices,
+                    and contributing to modern engineering teams.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 02: SKILLS — LUXURY 3D TECHNICAL MATRIX
+         ======================================================== -->
+    <section class="section skills-section" id="skills" tabindex="-1">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header-block gsap-reveal">
+          <div class="section-meta">
+            <span class="meta-num">02</span>
+            <span class="meta-slash">/</span>
+            <span class="meta-title">CORE COMPETENCIES</span>
+          </div>
+          <h2 class="section-heading">Technical Stack &amp; <span class="text-gold">Applied Tools</span></h2>
+          <p class="section-subtext">
+            No invented percentage bars. Here are the core languages, frameworks, and intelligence systems I actively apply in projects.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="skills-filter-row gsap-reveal" role="tablist" aria-label="Skill categories">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+            <span>ALL STACK</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">
+            <span>AI &amp; ML</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="languages" role="tab" aria-selected="false">
+            <span>CORE LANGUAGES</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">
+            <span>WEB &amp; FRONTEND</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="backend" role="tab" aria-selected="false">
+            <span>CLOUD &amp; DATA</span>
+          </button>
+        </div>
+
+        <!-- 3D Skills Grid -->
+        <div class="skills-grid" id="skillsGrid">
+          <!-- 01: Python -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="languages ai" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">01</span>
+              <span class="skill-category-tag">LANG / AI</span>
+            </div>
+            <h3 class="skill-title">Python</h3>
+            <p class="skill-desc">Primary language for computational modeling, algorithmic problem solving, machine learning pipelines, and backend automation.</p>
+            <div class="skill-tags">
+              <span>NumPy</span>
+              <span>Automation</span>
+              <span>API Logic</span>
+            </div>
+          </div>
+
+          <!-- 02: Java -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="languages" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">02</span>
+              <span class="skill-category-tag">LANG / OOP</span>
+            </div>
+            <h3 class="skill-title">Java</h3>
+            <p class="skill-desc">Rigorous foundation in Object-Oriented Programming, Data Structures, algorithmic complexity, and structured enterprise patterns.</p>
+            <div class="skill-tags">
+              <span>DSA</span>
+              <span>OOP Core</span>
+              <span>Type Safety</span>
+            </div>
+          </div>
+
+          <!-- 03: HTML -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="web" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">03</span>
+              <span class="skill-category-tag">FRONTEND</span>
+            </div>
+            <h3 class="skill-title">HTML</h3>
+            <p class="skill-desc">Semantic HTML5 architecture, accessible ARIA patterns, accessible navigation landmarks, and clean SEO document outlines.</p>
+            <div class="skill-tags">
+              <span>HTML5</span>
+              <span>a11y</span>
+              <span>Semantics</span>
+            </div>
+          </div>
+
+          <!-- 04: CSS -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="web" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">04</span>
+              <span class="skill-category-tag">FRONTEND</span>
+            </div>
+            <h3 class="skill-title">CSS</h3>
+            <p class="skill-desc">Modern CSS3, custom properties, Flexbox and CSS Grid mastery, fluid typography, 3D perspective transforms, and responsive design.</p>
+            <div class="skill-tags">
+              <span>CSS3</span>
+              <span>3D Transforms</span>
+              <span>Responsive</span>
+            </div>
+          </div>
+
+          <!-- 05: React -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="web" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">05</span>
+              <span class="skill-category-tag">FRAMEWORK</span>
+            </div>
+            <h3 class="skill-title">React</h3>
+            <p class="skill-desc">Component-driven reactive UI engineering, custom hook composition, state management, and structured client-side application flows.</p>
+            <div class="skill-tags">
+              <span>Components</span>
+              <span>Hooks</span>
+              <span>Virtual DOM</span>
+            </div>
+          </div>
+
+          <!-- 06: Firebase -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="backend" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">06</span>
+              <span class="skill-category-tag">CLOUD</span>
+            </div>
+            <h3 class="skill-title">Firebase</h3>
+            <p class="skill-desc">Serverless infrastructure, secure user authentication, Firestore NoSQL real-time document synchronization, and scalable hosting.</p>
+            <div class="skill-tags">
+              <span>Auth</span>
+              <span>Firestore</span>
+              <span>Realtime</span>
+            </div>
+          </div>
+
+          <!-- 07: MySQL -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="backend" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">07</span>
+              <span class="skill-category-tag">DATABASE</span>
+            </div>
+            <h3 class="skill-title">MySQL</h3>
+            <p class="skill-desc">Relational schema design, normalization, ACID transaction integrity, performant SQL querying, and relational indexing strategies.</p>
+            <div class="skill-tags">
+              <span>SQL</span>
+              <span>Schema Design</span>
+              <span>Relational</span>
+            </div>
+          </div>
+
+          <!-- 08: Artificial Intelligence -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="ai" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">08</span>
+              <span class="skill-category-tag">REASONING</span>
+            </div>
+            <h3 class="skill-title">Artificial Intelligence</h3>
+            <p class="skill-desc">Conversational LLM integration, prompt engineering workflows, agentic chains, search heuristics, and Natural Language Processing.</p>
+            <div class="skill-tags">
+              <span>NLP</span>
+              <span>LLM Chains</span>
+              <span>Reasoning</span>
+            </div>
+          </div>
+
+          <!-- 09: Machine Learning -->
+          <div class="skill-card luxury-card gsap-reveal" data-category="ai" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-index">09</span>
+              <span class="skill-category-tag">PREDICTION</span>
+            </div>
+            <h3 class="skill-title">Machine Learning</h3>
+            <p class="skill-desc">Supervised and unsupervised learning principles, classification models, regression analysis, feature engineering, and evaluation metrics.</p>
+            <div class="skill-tags">
+              <span>Scikit-Learn</span>
+              <span>Model Eval</span>
+              <span>Predictive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 03: PROJECTS — EDITORIAL PRESENTATION
+         ======================================================== -->
+    <section class="section projects-section" id="projects" tabindex="-1">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header-block gsap-reveal">
+          <div class="section-meta">
+            <span class="meta-num">03</span>
+            <span class="meta-slash">/</span>
+            <span class="meta-title">SELECTED WORK</span>
+          </div>
+          <h2 class="section-heading">Featured Software &amp; <span class="text-gold">AI Systems</span></h2>
+          <p class="section-subtext">
+            Practical systems built with clean code and purpose-driven user interfaces to solve real campus and student workflows.
+          </p>
+        </div>
+
+        <div class="projects-list">
+          <!-- PROJECT 01: SIST HUB -->
+          <article class="project-card luxury-card gsap-reveal" data-tilt>
+            <div class="project-grid">
+              <!-- Visual Mockup Column (Light Editorial Chrome) -->
+              <div class="project-visual-col">
+                <div class="browser-mockup">
+                  <div class="browser-bar">
+                    <span class="b-dot"></span>
+                    <span class="b-dot"></span>
+                    <span class="b-dot"></span>
+                    <span class="b-url">sisthub.sathyabama.edu/portal</span>
+                  </div>
+                  <div class="browser-body">
+                    <div class="portal-mockup-ui">
+                      <div class="mockup-sidebar">
+                        <span class="m-nav-line active"></span>
+                        <span class="m-nav-line"></span>
+                        <span class="m-nav-line"></span>
+                      </div>
+                      <div class="mockup-main">
+                        <div class="mockup-header-banner">
+                          <span class="mockup-brand-tag">SIST HUB // ACADEMIC REPOSITORY</span>
+                        </div>
+                        <div class="mockup-cards-row">
+                          <div class="m-card"></div>
+                          <div class="m-card"></div>
+                          <div class="m-card"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Content Column -->
+              <div class="project-content-col">
+                <div class="project-tag-row">
+                  <span class="p-index">PROJECT 01</span>
+                  <span class="p-status">PRODUCTION READY</span>
+                </div>
+
+                <h3 class="project-title">SIST Hub</h3>
+                <h4 class="project-subtitle">Centralized Academic Resource &amp; Campus Portal</h4>
+
+                <p class="project-desc">
+                  Designed specifically for Sathyabama University students to bridge scattered academic resources.
+                  SIST Hub organizes department syllabus notes, previous semester examination papers, laboratory manuals,
+                  and official announcements into an instantaneous, mobile-optimized repository.
+                </p>
+
+                <ul class="project-highlights">
+                  <li>Single authenticated hub for departmental curriculum and semester notes.</li>
+                  <li>Live campus circulars and department announcements feed.</li>
+                  <li>Lightweight frontend engineered for instant load times across campus Wi-Fi.</li>
+                </ul>
+
+                <div class="project-tech-pills">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                  <span>React</span>
+                  <span>Firebase</span>
+                </div>
+
+                <div class="project-actions">
+                  <button type="button" class="btn-charcoal-sm open-modal-btn" data-modal="sist-hub">
+                    <span>VIEW PROJECT DETAILS</span>
+                  </button>
+                  <button type="button" class="btn-outline-sm open-modal-btn" data-modal="sist-hub-repo">
+                    <span>GITHUB REPOSITORY</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: CAMPUSGPT (FLAGSHIP WITH 6 MODULES) -->
+          <article class="project-card project-card-featured luxury-card gsap-reveal" data-tilt>
+            <div class="project-grid">
+              <!-- Visual Mockup Column -->
+              <div class="project-visual-col">
+                <div class="browser-mockup mockup-gold-accent">
+                  <div class="browser-bar">
+                    <span class="b-dot"></span>
+                    <span class="b-dot"></span>
+                    <span class="b-dot"></span>
+                    <span class="b-url">campusgpt.ai/suite</span>
+                  </div>
+                  <div class="browser-body">
+                    <div class="ai-suite-visual">
+                      <div class="ai-symbol-ring">
+                        <span class="ai-core-text">AI</span>
+                      </div>
+                      <p class="ai-visual-title">CAMPUSGPT SUITE</p>
+                      <p class="ai-visual-sub">6 Core Intelligent Modules</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Content Column -->
+              <div class="project-content-col">
+                <div class="project-tag-row">
+                  <span class="p-index text-gold">PROJECT 02 // FLAGSHIP</span>
+                  <span class="p-status status-gold">AI ECOSYSTEM</span>
+                </div>
+
+                <h3 class="project-title">CampusGPT &ndash; AI-Powered College Assistant</h3>
+                <h4 class="project-subtitle">Comprehensive Generative &amp; Predictive Student Assistant</h4>
+
+                <p class="project-desc">
+                  A high-impact campus AI platform tailored to guide college students through every stage of their academic
+                  and early professional journey &mdash; from resolving daily university inquiries to landing their target engineering role.
+                </p>
+
+                <!-- THE 6 REQUIRED MODULES -->
+                <div class="modules-block">
+                  <p class="modules-title">INTELLIGENT SUITE MODULES (CLICK ANY MODULE TO INSPECT):</p>
+                  <div class="modules-grid">
+                    <button type="button" class="module-card open-modal-btn" data-modal="mod-chatbot">
+                      <span class="mod-num">01</span>
+                      <span class="mod-name">AI College Chatbot</span>
+                    </button>
+                    <button type="button" class="module-card open-modal-btn" data-modal="mod-resume">
+                      <span class="mod-num">02</span>
+                      <span class="mod-name">Resume Analyzer</span>
+                    </button>
+                    <button type="button" class="module-card open-modal-btn" data-modal="mod-interview">
+                      <span class="mod-num">03</span>
+                      <span class="mod-name">Mock Interview</span>
+                    </button>
+                    <button type="button" class="module-card open-modal-btn" data-modal="mod-placement">
+                      <span class="mod-num">04</span>
+                      <span class="mod-name">Placement Prediction</span>
+                    </button>
+                    <button type="button" class="module-card open-modal-btn" data-modal="mod-job">
+                      <span class="mod-num">05</span>
+                      <span class="mod-name">Job Recommendation</span>
+                    </button>
+                    <button type="button" class="module-card open-modal-btn" data-modal="mod-dashboard">
+                      <span class="mod-num">06</span>
+                      <span class="mod-name">Student Dashboard</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="project-tech-pills">
+                  <span>Python</span>
+                  <span>AI &amp; Machine Learning</span>
+                  <span>React</span>
+                  <span>Firebase</span>
+                  <span>MySQL</span>
+                </div>
+
+                <div class="project-actions">
+                  <button type="button" class="btn-charcoal-sm open-modal-btn" data-modal="campusgpt-full">
+                    <span>VIEW FULL ARCHITECTURE</span>
+                  </button>
+                  <button type="button" class="btn-outline-sm open-modal-btn" data-modal="campusgpt-repo">
+                    <span>GITHUB REPOSITORY</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 04: CERTIFICATIONS — EDITORIAL CREDENTIAL VAULT
+         ======================================================== -->
+    <section class="section certs-section" id="certifications" tabindex="-1">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header-block gsap-reveal">
+          <div class="section-meta">
+            <span class="meta-num">04</span>
+            <span class="meta-slash">/</span>
+            <span class="meta-title">CREDENTIAL VAULT</span>
+          </div>
+          <h2 class="section-heading">Verified Studies &amp; <span class="text-gold">Certifications</span></h2>
+          <p class="section-subtext">
+            Formal training and verified credentials across programming languages, machine learning concepts, and quantitative data tools.
+          </p>
+        </div>
+
+        <div class="certs-grid">
+          <!-- Cert 01: Python -->
+          <article class="cert-card luxury-card gsap-reveal" data-tilt>
+            <div class="cert-tag">PROGRAMMING</div>
+            <h3 class="cert-title">Python</h3>
+            <p class="cert-sub">Python Programming &amp; Applied Computational Foundations</p>
+
+            <div class="cert-details">
+              <span class="detail-label">ISSUING ENTITY</span>
+              <p class="detail-value">[Official Certificate Authority Placeholder]</p>
+              <span class="detail-label">CREDENTIAL ID</span>
+              <p class="detail-value">[Certificate Verification ID &mdash; Available on Request]</p>
+            </div>
+
+            <button type="button" class="cert-btn open-modal-btn" data-modal="cert-python">
+              <span>View Credential Details</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Cert 02: Artificial Intelligence -->
+          <article class="cert-card luxury-card gsap-reveal" data-tilt>
+            <div class="cert-tag">SPECIALIZATION</div>
+            <h3 class="cert-title">Artificial Intelligence</h3>
+            <p class="cert-sub">AI Fundamentals, Machine Learning Concepts &amp; Neural Paradigms</p>
+
+            <div class="cert-details">
+              <span class="detail-label">ISSUING ENTITY</span>
+              <p class="detail-value">[AI Training &amp; Specialization Academy Placeholder]</p>
+              <span class="detail-label">CREDENTIAL ID</span>
+              <p class="detail-value">[Certificate Verification ID &mdash; Available on Request]</p>
+            </div>
+
+            <button type="button" class="cert-btn open-modal-btn" data-modal="cert-ai">
+              <span>View Credential Details</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Cert 03: Excel -->
+          <article class="cert-card luxury-card gsap-reveal" data-tilt>
+            <div class="cert-tag">DATA ANALYSIS</div>
+            <h3 class="cert-title">Excel</h3>
+            <p class="cert-sub">Spreadsheet Modeling, Advanced Formulas &amp; Quantitative Data Analysis</p>
+
+            <div class="cert-details">
+              <span class="detail-label">ISSUING ENTITY</span>
+              <p class="detail-value">[Microsoft Authorized / Certified Course Placeholder]</p>
+              <span class="detail-label">CREDENTIAL ID</span>
+              <p class="detail-value">[Certificate Verification ID &mdash; Available on Request]</p>
+            </div>
+
+            <button type="button" class="cert-btn open-modal-btn" data-modal="cert-excel">
+              <span>View Credential Details</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 05: CONTACT — EDITORIAL COMMUNICATIONS
+         ======================================================== -->
+    <section class="section contact-section" id="contact" tabindex="-1">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header-block gsap-reveal">
+          <div class="section-meta">
+            <span class="meta-num">05</span>
+            <span class="meta-slash">/</span>
+            <span class="meta-title">COMMUNICATIONS</span>
+          </div>
+          <h2 class="section-heading">Initiate Direct <span class="text-gold">Connection</span></h2>
+          <p class="section-subtext">
+            Available for software internships, research collaborations, open-source AI development, and technical discussions.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Verified Channels & Direct Socials -->
+          <div class="contact-channels-card luxury-card gsap-reveal" data-tilt>
+            <div class="channels-top">
+              <span class="dossier-tag">DIRECT INQUIRIES</span>
+              <span class="dossier-status-badge">OPEN TO WORK</span>
+            </div>
+
+            <h3 class="contact-card-title">Let&apos;s Build Meaningful Software</h3>
+            <p class="contact-card-desc">
+              Whether you are an engineering recruiter, researcher, or fellow student developer, feel free to reach out directly through any of the channels below:
+            </p>
+
+            <div class="channels-stack">
+              <!-- Channel 01: Email with Clipboard Action -->
+              <div class="channel-item">
+                <div class="channel-info">
+                  <span class="channel-label">DIRECT EMAIL</span>
+                  <a href="mailto:boyakalyan09@gmail.com" class="channel-link" aria-label="Send direct email to boyakalyan09@gmail.com">
+                    boyakalyan09@gmail.com
+                  </a>
+                </div>
+                <button type="button" id="copyEmailBtn" class="copy-pill" aria-label="Copy email address to clipboard">
+                  COPY
+                </button>
+              </div>
+
+              <!-- Channel 02: GitHub -->
+              <a href="https://github.com/boyakalyan" target="_blank" rel="noopener noreferrer" class="channel-item channel-link-item" aria-label="Visit Boya Kalyan GitHub Profile">
+                <div class="channel-info">
+                  <span class="channel-label">GITHUB PROFILE</span>
+                  <span class="channel-link">github.com/boyakalyan</span>
+                </div>
+                <span class="link-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+
+              <!-- Channel 03: LinkedIn -->
+              <a href="https://www.linkedin.com/in/boya-kalyan-0222973b8" target="_blank" rel="noopener noreferrer" class="channel-item channel-link-item" aria-label="Visit Boya Kalyan LinkedIn Profile">
+                <div class="channel-info">
+                  <span class="channel-label">LINKEDIN NETWORK</span>
+                  <span class="channel-link">linkedin.com/in/boya-kalyan-0222973b8</span>
+                </div>
+                <span class="link-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+
+            <div id="copyAlert" class="copy-alert" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Right: Validated Message Composer -->
+          <div class="contact-form-card luxury-card gsap-reveal" data-tilt>
+            <div class="form-header">
+              <span class="dossier-tag">DISPATCH MESSAGE</span>
+              <p class="form-sub">Opens your default email client with verified parameters.</p>
+            </div>
+
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName" class="form-label">YOUR FULL NAME <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    class="form-control"
+                    placeholder="e.g. Alex Mercer"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="form-error" id="nameError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail" class="form-label">YOUR EMAIL ADDRESS <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    class="form-control"
+                    placeholder="alex@organization.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form-error" id="emailError" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactSubject" class="form-label">SUBJECT <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="contactSubject"
+                  name="subject"
+                  class="form-control"
+                  placeholder="e.g. Internship Inquiry / AI Project Discussion"
+                  required
+                />
+                <span class="form-error" id="subjectError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">MESSAGE DETAILS <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  class="form-control form-textarea"
+                  rows="4"
+                  placeholder="Share details regarding the opportunity, collaboration, or question..."
+                  required
+                ></textarea>
+                <span class="form-error" id="messageError" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn-charcoal btn-block">
+                <span>COMPOSE &amp; SEND EMAIL</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== GLOBAL FOOTER (CLEAN LUXURY EDITORIAL) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-top-row">
+        <div class="footer-brand">
+          <span class="badge-icon">BK</span>
+          <div>
+            <h3 class="footer-name">BOYA KALYAN</h3>
+            <p class="footer-meta">B.Tech CSE (AI &amp; ML) &middot; Sathyabama University (2025&ndash;2029)</p>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p class="copyright-text">
+          &copy; 2026 Boya Kalyan. Crafted with Three.js, GSAP &amp; Modern Semantic Web Standards.
+          OASIS INFOBYTE Internship Level 1 Task 2.
+        </p>
+
+        <a href="#hero" class="back-to-top" aria-label="Return to top of page">
+          <span>BACK TO TOP</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== ACCESSIBLE INSPECTION MODAL (<dialog id="detailModal">) ===== -->
+  <dialog id="detailModal" class="detail-modal" aria-labelledby="modalHeading">
+    <div class="modal-wrapper">
+      <div class="modal-header">
+        <span class="modal-kicker" id="modalKicker">SYSTEM DETAILS</span>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close modal dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <h2 id="modalHeading" class="modal-title">System Title</h2>
+        <p id="modalDesc" class="modal-desc"></p>
+
+        <div class="modal-section">
+          <h4 class="sub-heading">ARCHITECTURAL HIGHLIGHTS</h4>
+          <ul id="modalBullets" class="modal-bullets"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="sub-heading">TECHNOLOGY STACK</h4>
+          <div id="modalTags" class="modal-tags-row"></div>
+        </div>
+
+        <div class="modal-notice-box" id="modalNoticeBox">
+          <span class="notice-title">STATUS &middot; REPOSITORY / CREDENTIAL PLACEHOLDER</span>
+          <p id="modalNoticeText"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modalExternalAction" href="https://github.com/boyakalyan" target="_blank" rel="noopener noreferrer" class="btn-charcoal-sm">
+          <span>VISIT GITHUB PROFILE</span>
+        </a>
+        <form method="dialog">
+          <button type="submit" class="btn-outline-sm">DISMISS</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- External CDNs: Three.js and GSAP with ScrollTrigger -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main Application Script -->
+  <script defer src="script.js"></script>
+</body>
+</html>

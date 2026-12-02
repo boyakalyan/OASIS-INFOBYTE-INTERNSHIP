@@ -1,0 +1,41 @@
+:root {
+  /* ZAAP PIZZA Brand Palette */
+  --color-red: #E53935;
+  --color-red-deep: #B92F2B;
+  --color-red-tint: #FDF0EE;
+  --color-bg: #FFFDF8;
+  --color-surface: #F6F3ED;
+  --color-surface-elevated: #FFFFFF;
+  --color-text: #242424;
+  --color-text-muted: #77716B;
+  --color-saffron: #F4B942;
+  --color-saffron-tint: #FEF7E6;
+  --color-green: #388E3C;
+  --color-green-tint: #EDF7EE;
+  --color-white: #FFFFFF;
+
+  /* Borders & Hairlines */
+  --border-subtle: #EAE3D7;
+  --border-strong: #D6CCBC;
+  --border-input: #767676;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(36, 36, 36, 0.05);
+  --shadow-md: 0 8px 24px rgba(36, 36, 36, 0.08);
+  --shadow-lg: 0 20px 44px rgba(36, 36, 36, 0.14);
+
+  /* Layout */
+  --container-max: 1240px;
+  --header-height: 74px;
+}

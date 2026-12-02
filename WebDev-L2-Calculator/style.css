@@ -1,0 +1,689 @@
+/* ==========================================================================
+   CALCULATOR — MATTE GRAPHITE & CHAMPAGNE GOLD DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-warm-black: #111214;
+  --bg-chassis: #18191C;
+  --bg-display: #121315;
+  --bg-graphite: #222328;
+  --bg-graphite-hover: #2A2C32;
+  --bg-graphite-active: #1B1C20;
+
+  /* Specialized Surfaces */
+  --bg-util: #1E1F23;
+  --bg-util-hover: #26282E;
+  --bg-sci: #1B1C20;
+  --bg-sci-hover: #24262B;
+  --bg-op: #25221E;
+  --bg-op-hover: #2F2B25;
+
+  /* Borders & Hairlines */
+  --border-chassis: #2A2B30;
+  --border-display: #232429;
+  --border-key: #2F3138;
+  --border-op: #3B352C;
+  --border-bronze: #785F3B;
+
+  /* Brand & Functional Accents */
+  --gold-champagne: #D4B475;
+  --gold-champagne-hover: #E0C387;
+  --gold-champagne-pressed: #B99755;
+  --bronze-muted: #9E8254;
+  --orange-warm: #DE7847;
+  --orange-error: #E26B4F;
+
+  /* Typography Colors */
+  --ivory-primary: #F2EFE9;
+  --ivory-secondary: #C7C1B6;
+  --ivory-muted: #8E887E;
+  --ink-dark: #14120F;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii & Elevations */
+  --radius-chassis: 18px;
+  --radius-display: 12px;
+  --radius-key: 10px;
+  --radius-pill: 7px;
+
+  --shadow-chassis: 0 22px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-display: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  --shadow-key: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-warm-black);
+  color: var(--ivory-primary);
+  font-family: var(--font-ui);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  line-height: 1.4;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold-champagne);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   PAGE WRAPPER & HEADER
+   -------------------------------------------------------------------------- */
+.page-wrapper {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.app-header {
+  text-align: center;
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ivory-primary);
+}
+
+.app-subtitle {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ivory-muted);
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   WORKSPACE LAYOUT
+   -------------------------------------------------------------------------- */
+.workspace {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   CALCULATOR CHASSIS
+   -------------------------------------------------------------------------- */
+.calculator-shell {
+  width: 100%;
+  max-width: 372px;
+  background-color: var(--bg-chassis);
+  border: 1px solid var(--border-chassis);
+  border-radius: var(--radius-chassis);
+  box-shadow: var(--shadow-chassis);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: max-width 0.2s ease;
+}
+
+.calculator-shell.is-scientific {
+  max-width: 630px;
+}
+
+/* Topbar Controls */
+.calc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-util);
+  border: 1px solid var(--border-key);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ivory-secondary);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.topbar-btn:hover {
+  background-color: var(--bg-util-hover);
+  color: var(--ivory-primary);
+}
+
+.topbar-btn[aria-expanded="true"] {
+  background-color: var(--bg-op);
+  border-color: var(--border-bronze);
+  color: var(--gold-champagne);
+}
+
+.angle-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--bronze-muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-op);
+  background-color: var(--bg-display);
+}
+
+.history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background-color: var(--bg-op);
+  border: 1px solid var(--border-bronze);
+  color: var(--gold-champagne);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   DISPLAY BEZEL
+   -------------------------------------------------------------------------- */
+.calc-display {
+  background-color: var(--bg-display);
+  border: 1px solid var(--border-display);
+  border-radius: var(--radius-display);
+  box-shadow: var(--shadow-display);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 112px;
+  overflow: hidden;
+}
+
+.calc-display.has-error {
+  border-color: rgba(226, 107, 79, 0.55);
+}
+
+.display-prev {
+  width: 100%;
+  min-height: 18px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ivory-muted);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.display-expr {
+  width: 100%;
+  min-height: 24px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ivory-secondary);
+  text-align: right;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.display-expr::-webkit-scrollbar {
+  display: none;
+}
+
+.display-result {
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ivory-primary);
+  text-align: right;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.14s ease, opacity 0.14s ease;
+}
+
+.display-result::-webkit-scrollbar {
+  display: none;
+}
+
+.display-result.is-preview {
+  color: var(--ivory-secondary);
+  opacity: 0.85;
+}
+
+.display-result.is-medium {
+  font-size: 1.75rem;
+}
+
+.display-result.is-compact {
+  font-size: 1.35rem;
+}
+
+.display-result.is-error {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--orange-error);
+  padding-top: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   KEYPAD GRIDS
+   -------------------------------------------------------------------------- */
+.keypad-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.calculator-shell.is-scientific .keypad-container {
+  grid-template-columns: 3fr 4fr;
+}
+
+.scientific-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.standard-pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* Key Styles */
+.key {
+  min-height: 52px;
+  border-radius: var(--radius-key);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  box-shadow: var(--shadow-key);
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.key:active,
+.key.is-pressed {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Number Keys */
+.key-num {
+  background-color: var(--bg-graphite);
+  border: 1px solid var(--border-key);
+  color: var(--ivory-primary);
+  font-size: 1.2rem;
+}
+
+.key-num:hover {
+  background-color: var(--bg-graphite-hover);
+}
+
+.key-num:active,
+.key-num.is-pressed {
+  background-color: var(--bg-graphite-active);
+}
+
+/* Utility Keys (Backspace, %) */
+.key-util {
+  background-color: var(--bg-util);
+  border: 1px solid var(--border-key);
+  color: var(--ivory-secondary);
+  font-size: 1.05rem;
+}
+
+.key-util:hover {
+  background-color: var(--bg-util-hover);
+  color: var(--ivory-primary);
+}
+
+/* Clear Key (AC) - Warm Orange Accent */
+.key-clear {
+  background-color: var(--bg-util);
+  border: 1px solid var(--border-key);
+  color: var(--orange-warm);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.key-clear:hover {
+  background-color: #29211E;
+  border-color: rgba(222, 120, 71, 0.45);
+}
+
+/* Operator Keys - Muted Bronze / Champagne Text */
+.key-op {
+  background-color: var(--bg-op);
+  border: 1px solid var(--border-op);
+  color: var(--gold-champagne);
+  font-size: 1.32rem;
+  font-weight: 500;
+}
+
+.key-op:hover {
+  background-color: var(--bg-op-hover);
+  border-color: var(--border-bronze);
+}
+
+/* Scientific Keys */
+.key-sci {
+  background-color: var(--bg-sci);
+  border: 1px solid var(--border-key);
+  color: var(--ivory-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.key-sci:hover {
+  background-color: var(--bg-sci-hover);
+  color: var(--ivory-primary);
+  border-color: #3A3C44;
+}
+
+.key-sci[data-action="toggle-angle"] {
+  color: var(--gold-champagne);
+  border-color: var(--border-op);
+}
+
+/* Equals Key - Champagne Gold Accent */
+.key-equals {
+  background-color: var(--gold-champagne);
+  border: 1px solid #E2C68B;
+  color: var(--ink-dark);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.key-equals:hover {
+  background-color: var(--gold-champagne-hover);
+}
+
+.key-equals:active,
+.key-equals.is-pressed {
+  background-color: var(--gold-champagne-pressed);
+}
+
+/* --------------------------------------------------------------------------
+   HISTORY PANEL
+   -------------------------------------------------------------------------- */
+.history-panel {
+  width: 280px;
+  max-height: 514px;
+  background-color: var(--bg-chassis);
+  border: 1px solid var(--border-chassis);
+  border-radius: var(--radius-chassis);
+  box-shadow: var(--shadow-chassis);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border-display);
+}
+
+.history-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ivory-primary);
+  text-transform: uppercase;
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-action-btn {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--orange-warm);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.history-action-btn:hover:not(:disabled) {
+  background-color: #28211E;
+}
+
+.history-action-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.history-close-btn {
+  display: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--ivory-muted);
+  padding: 2px 6px;
+}
+
+.history-close-btn:hover {
+  color: var(--ivory-primary);
+}
+
+.history-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+}
+
+.history-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-body::-webkit-scrollbar-thumb {
+  background-color: #2E3036;
+  border-radius: 2px;
+}
+
+.history-empty {
+  font-size: 0.82rem;
+  color: var(--ivory-muted);
+  text-align: center;
+  padding: 40px 12px;
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-key);
+  background-color: var(--bg-display);
+  border: 1px solid var(--border-display);
+  cursor: pointer;
+  text-align: right;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.history-item:hover {
+  border-color: var(--border-bronze);
+  background-color: #18191D;
+}
+
+.history-item-expr {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--ivory-muted);
+  word-break: break-all;
+}
+
+.history-item-result {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--gold-champagne);
+  margin-top: 2px;
+  word-break: break-all;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   -------------------------------------------------------------------------- */
+@media (max-width: 920px) {
+  .workspace {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .history-panel {
+    width: 100%;
+    max-width: 372px;
+    max-height: 280px;
+  }
+
+  .calculator-shell.is-scientific + .history-panel {
+    max-width: 630px;
+  }
+
+  .history-close-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 660px) {
+  body {
+    padding: 16px 12px;
+    align-items: flex-start;
+  }
+
+  .calculator-shell,
+  .calculator-shell.is-scientific {
+    max-width: 100%;
+    padding: 14px;
+  }
+
+  .calculator-shell.is-scientific .keypad-container {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .scientific-pad {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .scientific-pad .key-sci {
+    min-height: 44px;
+    font-size: 0.82rem;
+  }
+
+  .standard-pad {
+    gap: 7px;
+  }
+
+  .key {
+    min-height: 54px;
+  }
+
+  .history-panel,
+  .calculator-shell.is-scientific + .history-panel {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-title {
+    font-size: 1.3rem;
+  }
+
+  .display-result {
+    font-size: 2rem;
+  }
+
+  .scientific-pad {
+    gap: 5px;
+  }
+
+  .standard-pad {
+    gap: 6px;
+  }
+
+  .key {
+    min-height: 48px;
+    font-size: 1.05rem;
+  }
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexa AI — AI tools that actually work</title>
+  <meta name="description" content="Nexa AI helps teams automate repetitive work, understand their data, and ship faster. Simple APIs, honest pricing." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="logo" aria-label="Nexa AI Home">
+        <span class="logo-mark">N</span>
+        <span>Nexa AI</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" role="navigation">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-sm">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-label">Currently in beta — free to try</p>
+          <h1 class="hero-title">Stop writing boilerplate.<br/>Let AI handle the&nbsp;boring&nbsp;stuff.</h1>
+          <p class="hero-subtitle">
+            Nexa AI gives your team a set of simple APIs to automate document processing,
+            pull insights from messy data, and build internal tools in hours instead of weeks.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start for free</a>
+            <a href="#features" class="btn btn-ghost">See how it works</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="code-window">
+            <div class="code-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <pre class="code-block"><code><span class="code-kw">import</span> nexa <span class="code-kw">from</span> <span class="code-str">'nexa-ai'</span>;
+
+<span class="code-kw">const</span> summary = <span class="code-kw">await</span> nexa.summarize({
+  source: <span class="code-str">'quarterly-report.pdf'</span>,
+  length: <span class="code-str">'short'</span>
+});
+
+console.log(summary.text);
+<span class="code-cmt">// "Revenue grew 23% YoY driven by..."</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric">
+          <span class="metric-value">2,400+</span>
+          <span class="metric-label">teams using Nexa</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">12M</span>
+          <span class="metric-label">API calls this month</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">99.97%</span>
+          <span class="metric-label">uptime last 90 days</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-intro">
+        <h2 class="section-title">Three things we do really well</h2>
+        <p class="section-desc">
+          We're not trying to do everything. We picked three hard problems and built solid, reliable tools around them.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-number">01</div>
+          <h3 class="feature-title">Document understanding</h3>
+          <p class="feature-desc">
+            Upload PDFs, invoices, contracts, or spreadsheets. Nexa extracts structured data, generates summaries, and flags anomalies — no templates needed.
+          </p>
+          <a href="#contact" class="link-arrow">Try it out</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-number">02</div>
+          <h3 class="feature-title">Data analysis</h3>
+          <p class="feature-desc">
+            Connect your database or upload a CSV. Ask questions in plain English and get charts, tables, and written explanations you can share with your team.
+          </p>
+          <a href="#contact" class="link-arrow">Try it out</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-number">03</div>
+          <h3 class="feature-title">Workflow automation</h3>
+          <p class="feature-desc">
+            Chain AI steps together — parse an email, update a CRM record, draft a reply. Build automations through our visual editor or simple API calls.
+          </p>
+          <a href="#contact" class="link-arrow">Try it out</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-content">
+          <h2 class="section-title">We're a small team that cares about getting the details right</h2>
+          <p class="about-text">
+            Nexa AI started in 2024 when our founders — two engineers and a designer — got tired of watching companies spend months building internal AI tools that broke on edge cases.
+          </p>
+          <p class="about-text">
+            We're a team of 12 based in San Francisco. We focus on reliability over hype. Every model we ship gets tested against thousands of real documents before it reaches your production environment.
+          </p>
+          <ul class="about-list">
+            <li>SOC 2 Type II audited</li>
+            <li>Your data is never used for training</li>
+            <li>Self-host option available</li>
+            <li>Average response time under 200ms</li>
+          </ul>
+        </div>
+        <div class="about-side">
+          <div class="about-card">
+            <div class="about-card-number">12</div>
+            <div class="about-card-text">
+              <span class="about-card-label">People on the team</span>
+              <span class="about-card-detail">Engineering, design, and support — no sales team yet.</span>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-number">8mo</div>
+            <div class="about-card-text">
+              <span class="about-card-label">In production</span>
+              <span class="about-card-detail">Serving real traffic since March 2024.</span>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-number">0</div>
+            <div class="about-card-text">
+              <span class="about-card-label">Data breaches</span>
+              <span class="about-card-detail">Security is foundational, not a feature.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-intro">
+        <h2 class="section-title">What people are saying</h2>
+        <p class="section-desc">
+          A few notes from teams who've been using Nexa in production.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <blockquote class="testimonial">
+          <p class="testimonial-text">
+            "We replaced three separate tools with Nexa's document API. Setup took about two hours. It's handled 40,000+ invoices for us without a hiccup."
+          </p>
+          <footer class="testimonial-author">
+            <div class="avatar">SK</div>
+            <div>
+              <cite class="author-name">Sarah Kim</cite>
+              <span class="author-role">Engineering Lead, TechVault</span>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial">
+          <p class="testimonial-text">
+            "Our ops team uses the data analysis tool every morning to review the previous day's metrics. It's become part of our workflow — which says a lot."
+          </p>
+          <footer class="testimonial-author">
+            <div class="avatar">JM</div>
+            <div>
+              <cite class="author-name">James Mitchell</cite>
+              <span class="author-role">VP of Operations, DataFlow</span>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial">
+          <p class="testimonial-text">
+            "I was skeptical about another AI tool, honestly. But the self-host option and transparent data policy made it easy to get our security team on board."
+          </p>
+          <footer class="testimonial-author">
+            <div class="avatar">AP</div>
+            <div>
+              <cite class="author-name">Anika Patel</cite>
+              <span class="author-role">CISO, SecureNet Labs</span>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h2 class="section-title">Let's talk about what you're building</h2>
+          <p class="contact-text">
+            Whether you have a specific use case in mind or just want to explore, drop us a note. We reply to every message — usually within a few hours.
+          </p>
+          <dl class="contact-details">
+            <div class="contact-row">
+              <dt>Email</dt>
+              <dd>hello@nexaai.com</dd>
+            </div>
+            <div class="contact-row">
+              <dt>Location</dt>
+              <dd>San Francisco, CA</dd>
+            </div>
+            <div class="contact-row">
+              <dt>Phone</dt>
+              <dd>+1 (555) 123-4567</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" class="form-input" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" class="form-input" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message" class="form-label">What are you working on?</label>
+            <textarea id="message" class="form-input form-textarea" placeholder="Tell us a bit about your project or question..." rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send message</button>
+          <p class="form-note">No spam. We'll respond within one business day.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <span class="logo-mark">N</span>
+            <span>Nexa AI</span>
+          </a>
+          <p class="footer-tagline">Simple AI tools for teams who ship.</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4 class="footer-heading">Product</h4>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#contact">Pricing</a></li>
+              <li><a href="#contact">Docs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Company</h4>
+            <ul>
+              <li><a href="#about">Our team</a></li>
+              <li><a href="#testimonials">Customers</a></li>
+              <li><a href="#contact">Careers</a></li>
+              <li><a href="#contact">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Connect</h4>
+            <ul>
+              <li><a href="#contact">Twitter / X</a></li>
+              <li><a href="#contact">GitHub</a></li>
+              <li><a href="#contact">LinkedIn</a></li>
+              <li><a href="#contact">hello@nexaai.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Nexa AI. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#hero">Privacy</a>
+          <a href="#hero">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

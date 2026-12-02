@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator — Simple. Precise. Reliable.</title>
+  <meta name="description" content="A fast, precision desktop-grade calculator built for reliable everyday and scientific computation." />
+  <meta name="theme-color" content="#111214" />
+  <meta name="background-color" content="#111214" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Calculator" />
+  <meta name="application-name" content="Calculator" />
+  <meta name="msapplication-TileColor" content="#111214" />
+  <meta name="msapplication-TileImage" content="icons/icon-192.png" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  </noscript>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <header class="app-header">
+      <h1 class="app-title">CALCULATOR</h1>
+      <p class="app-subtitle">Simple. Precise. Reliable.</p>
+    </header>
+
+    <main class="workspace" id="workspace">
+
+      <section class="calculator-shell" id="calculatorShell" aria-label="Calculator">
+
+        <!-- Compact Mode & Utility Strip -->
+        <div class="calc-topbar">
+          <div class="topbar-left">
+            <button type="button" id="sciToggleBtn" class="topbar-btn" aria-expanded="false" aria-controls="scientificPad">
+              Scientific
+            </button>
+            <span id="angleBadge" class="angle-badge" hidden>DEG</span>
+          </div>
+          <div class="topbar-right">
+            <button type="button" id="installAppBtn" class="topbar-btn" title="Install Calculator App" hidden>
+              Install
+            </button>
+            <button type="button" id="historyToggleBtn" class="topbar-btn" aria-expanded="false" aria-controls="historyPanel">
+              History <span id="historyCount" class="history-count" hidden>0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recessed Calculation Display -->
+        <div class="calc-display" id="calcDisplay">
+          <div class="display-prev" id="previousDisplay" aria-label="Previous calculation"></div>
+          <div class="display-expr" id="expressionDisplay" aria-label="Current expression">0</div>
+          <div class="display-result" id="resultDisplay" aria-live="polite" aria-label="Result">0</div>
+        </div>
+
+        <!-- Balanced Keypad Container -->
+        <div class="keypad-container" id="keypadContainer">
+
+          <!-- Expandable Scientific Keypad (3 x 5) -->
+          <div class="scientific-pad" id="scientificPad" role="group" aria-label="Scientific functions" hidden>
+            <button type="button" class="key key-sci" id="angleToggleBtn" data-action="toggle-angle" title="Toggle Degrees / Radians">DEG</button>
+            <button type="button" class="key key-sci" data-insert="(" title="Open parenthesis">(</button>
+            <button type="button" class="key key-sci" data-insert=")" title="Close parenthesis">)</button>
+
+            <button type="button" class="key key-sci" data-action="square" title="Square (x²)">x²</button>
+            <button type="button" class="key key-sci" data-op="^" title="Power (xʸ)">xʸ</button>
+            <button type="button" class="key key-sci" data-func="sqrt" title="Square root">√</button>
+
+            <button type="button" class="key key-sci" data-func="sin" title="Sine">sin</button>
+            <button type="button" class="key key-sci" data-func="cos" title="Cosine">cos</button>
+            <button type="button" class="key key-sci" data-func="tan" title="Tangent">tan</button>
+
+            <button type="button" class="key key-sci" data-func="log" title="Base-10 logarithm">log</button>
+            <button type="button" class="key key-sci" data-func="ln" title="Natural logarithm">ln</button>
+            <button type="button" class="key key-sci" data-action="reciprocal" title="Reciprocal (1/x)">1/x</button>
+
+            <button type="button" class="key key-sci" data-const="π" title="Pi (3.14159...)">π</button>
+            <button type="button" class="key key-sci" data-const="e" title="Euler's number (2.71828...)">e</button>
+            <button type="button" class="key key-sci" data-action="ans" title="Insert previous answer">Ans</button>
+          </div>
+
+          <!-- Primary Standard Keypad (4 x 5) -->
+          <div class="standard-pad" role="group" aria-label="Standard calculator keys">
+            <button type="button" class="key key-clear" id="clearBtn" data-action="clear" title="Clear (Escape)">AC</button>
+            <button type="button" class="key key-util" id="backspaceBtn" data-action="backspace" aria-label="Backspace" title="Backspace">⌫</button>
+            <button type="button" class="key key-util" data-action="percent" title="Percentage">%</button>
+            <button type="button" class="key key-op" data-op="/" aria-label="Divide" title="Divide">÷</button>
+
+            <button type="button" class="key key-num" data-digit="7">7</button>
+            <button type="button" class="key key-num" data-digit="8">8</button>
+            <button type="button" class="key key-num" data-digit="9">9</button>
+            <button type="button" class="key key-op" data-op="*" aria-label="Multiply" title="Multiply">×</button>
+
+            <button type="button" class="key key-num" data-digit="4">4</button>
+            <button type="button" class="key key-num" data-digit="5">5</button>
+            <button type="button" class="key key-num" data-digit="6">6</button>
+            <button type="button" class="key key-op" data-op="-" aria-label="Subtract" title="Subtract">−</button>
+
+            <button type="button" class="key key-num" data-digit="1">1</button>
+            <button type="button" class="key key-num" data-digit="2">2</button>
+            <button type="button" class="key key-num" data-digit="3">3</button>
+            <button type="button" class="key key-op" data-op="+" aria-label="Add" title="Add">+</button>
+
+            <button type="button" class="key key-num" data-action="negate" aria-label="Toggle sign" title="Plus / Minus">±</button>
+            <button type="button" class="key key-num" data-digit="0">0</button>
+            <button type="button" class="key key-num" data-action="decimal" title="Decimal point">.</button>
+            <button type="button" class="key key-equals" id="equalsBtn" data-action="equals" aria-label="Equals" title="Calculate (Enter)">=</button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Collapsible History Panel -->
+      <aside class="history-panel" id="historyPanel" aria-label="Calculation history" hidden>
+        <div class="history-header">
+          <h2 class="history-title">History</h2>
+          <div class="history-actions">
+            <button type="button" id="clearHistoryBtn" class="history-action-btn" disabled>Clear</button>
+            <button type="button" id="closeHistoryBtn" class="history-close-btn" aria-label="Close history">×</button>
+          </div>
+        </div>
+        <div class="history-body">
+          <p class="history-empty" id="historyEmpty">No calculations yet.</p>
+          <ul class="history-list" id="historyList"></ul>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

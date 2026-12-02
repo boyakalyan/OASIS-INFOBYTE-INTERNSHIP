@@ -1,0 +1,315 @@
+@import './styles/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Native accessible form styling per modern-web-guidance */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  font-size: max(1rem, 1em);
+  min-block-size: 46px;
+  padding: 0.65rem 0.875rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-text);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input:not([type='checkbox']):not([type='radio']):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.14);
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--color-red-deep);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--color-red);
+}
+
+/* Native <dialog> top-layer scroll prevention */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  max-inline-size: min(94vw, 680px);
+  max-block-size: 90dvh;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(24, 20, 18, 0.56);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  min-block-size: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-red-deep);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--border-subtle);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #ECE7DD;
+  border-color: var(--border-strong);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-red);
+  border-color: var(--color-red);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--color-red-tint);
+}
+
+.btn-sm {
+  min-block-size: 36px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+/* Veg / Non-Veg dietary mark (Indian FSSAI standard square+dot) */
+.diet-mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 3px;
+  border: 1.5px solid var(--color-green);
+  flex-shrink: 0;
+}
+
+.diet-mark::after {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+
+.diet-mark.non-veg {
+  border-color: var(--color-red-deep);
+}
+
+.diet-mark.non-veg::after {
+  background: var(--color-red-deep);
+  border-radius: 0;
+  clip-path: polygon(50% 10%, 10% 90%, 90% 90%);
+  inline-size: 9px;
+  block-size: 9px;
+}
+
+/* Cards & surfaces */
+.surface-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-saffron {
+  background: var(--color-saffron-tint);
+  color: #8A5E00;
+}
+
+.badge-red {
+  background: var(--color-red-tint);
+  color: var(--color-red-deep);
+}
+
+.badge-green {
+  background: var(--color-green-tint);
+  color: #256429;
+}
+
+.badge-neutral {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+/* Form helpers */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.field-error {
+  color: var(--color-red-deep);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.alert {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.alert-error {
+  background: var(--color-red-tint);
+  border-color: #F4C4C2;
+  color: var(--color-red-deep);
+}
+
+.alert-success {
+  background: var(--color-green-tint);
+  border-color: #C2E2C4;
+  color: #1F5B23;
+}
+
+.alert-info {
+  background: var(--color-saffron-tint);
+  border-color: #F3DA99;
+  color: #6B4A00;
+}

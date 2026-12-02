@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTHENTIQ — Your identity. Your space. Your control.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Premium Landing Page Styles */
+    .hero-section {
+      padding: 88px 0 104px;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-editorial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--forest-green);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+
+    .hero-editorial-badge .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--forest-green);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 5.2vw, 4.75rem);
+      line-height: 1.08;
+      font-weight: 400;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--forest-green);
+    }
+
+    .hero-description {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Product Interface Preview Mockup */
+    .preview-canvas {
+      position: relative;
+    }
+
+    .preview-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: transform var(--ease-smooth);
+    }
+
+    .preview-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .preview-card-header {
+      padding: 14px 18px;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preview-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .preview-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #D3D8D0;
+    }
+
+    .preview-url {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--status-success);
+      font-weight: 500;
+    }
+
+    .preview-body {
+      padding: 24px;
+    }
+
+    .preview-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-primary-subtle);
+      color: var(--forest-green);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .preview-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .preview-stat-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Feature Sections */
+    .features-section {
+      padding: 88px 0;
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      transition: all var(--ease-fast);
+    }
+
+    .feature-card:hover {
+      border-color: var(--forest-green);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-primary-subtle);
+      color: var(--forest-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(36, 77, 58, 0.1);
+    }
+
+    .feature-card h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    /* Closing CTA Banner */
+    .cta-banner-section {
+      padding: 88px 0;
+      background-color: var(--forest-green);
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .cta-banner-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .cta-banner-title {
+      font-family: var(--font-serif);
+      font-size: 2.75rem;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .cta-banner-desc {
+      font-size: 1.0625rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-section {
+        padding: 56px 0 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">A</span>
+        AUTHENTIQ
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#security" class="nav-link">Security</a></li>
+          <li><a href="#architecture" class="nav-link">Architecture</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero-section">
+      <div class="hero-grid">
+        <!-- Editorial Headline & Copy -->
+        <div class="hero-content">
+          <div class="hero-editorial-badge">
+            <span class="badge-dot"></span> OASIS INFOBYTE · LEVEL 2 · TASK 4
+          </div>
+          <h1 class="hero-title">
+            Identity deserves<br>
+            <em>a better experience.</em>
+          </h1>
+          <p class="hero-description">
+            Experience a simpler, smarter, and more secure way to access your digital workspace. Engineered with cryptographic rigor, persistent SQLite sessions, and high-precision interface design.
+          </p>
+          <div class="hero-cta-group">
+            <a href="register.html" class="btn btn-primary btn-lg">Create Your Account</a>
+            <a href="#features" class="btn btn-secondary btn-lg">Explore AUTHENTIQ</a>
+          </div>
+        </div>
+
+        <!-- Product Preview Card -->
+        <div class="preview-canvas">
+          <div class="preview-card">
+            <div class="preview-card-header">
+              <div class="preview-dots">
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+              </div>
+              <span class="preview-url">authentiq.io/workspace</span>
+              <span class="preview-status">SESSION SECURE</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-chip">PBKDF2-SHA512 VERIFIED</div>
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 6px;">Executive Workspace</h3>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 16px;">
+                Persistent server-side SQLite session management with HttpOnly cookie isolation.
+              </p>
+              
+              <div class="preview-stat-grid">
+                <div class="preview-stat-box">
+                  <div style="font-size: 0.6875rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; font-family: var(--font-mono);">Security Posture</div>
+                  <div style="font-size: 1rem; font-weight: 700; color: var(--status-success); margin-top: 2px;">Zero Vulnerabilities</div>
+                </div>
+                <div class="preview-stat-box">
+                  <div style="font-size: 0.6875rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; font-family: var(--font-mono);">Cookie Flags</div>
+                  <div style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-top: 2px;">HttpOnly, SameSite</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="section-header">
+        <h2>Engineered for Discerning Teams</h2>
+        <p>Combining cryptographic resilience with effortless ergonomics.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-badge">01</div>
+          <h3>Security-First Authentication</h3>
+          <p>Multi-layered defence including PBKDF2/scrypt cryptographic salts, rate limiting on sensitive routes, and Helmet HTTP protection headers.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-badge">02</div>
+          <h3>Seamless Account Management</h3>
+          <p>Instant password recovery with single-use hashed tokens, real-time strength indicators, and session invalidation on password change.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-badge">03</div>
+          <h3>Personalized User Workspace</h3>
+          <p>Clean dashboard layout showcasing session health, last login tracking, profile metadata, and rapid account settings.</p>
+        </div>
+
+        <div class="feature-card" id="security">
+          <div class="feature-icon-badge">04</div>
+          <h3>Privacy & Data Protection</h3>
+          <p>Strict parameterised SQLite queries, zero plaintext credentials, HTTP-only cookie confinement, and total session fixation immunity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="cta-banner-section" id="architecture">
+      <div class="cta-banner-container">
+        <h2 class="cta-banner-title">Elevate your digital perimeter with AUTHENTIQ.</h2>
+        <p class="cta-banner-desc">
+          Ready to experience modern, secure authentication without bloated templates or security shortcuts?
+        </p>
+        <a href="register.html" class="btn btn-secondary btn-lg" style="background:#FFFFFF; color:var(--forest-green); border-color:#FFFFFF;">
+          Get Started in Seconds
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="brand-logo" style="font-size: 0.9375rem;">
+        <span class="brand-icon" style="width:24px; height:24px; font-size:0.875rem;">A</span>
+        AUTHENTIQ
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 AUTHENTIQ. Oasis Infobyte Web Development Internship — Level 2 Task 4.
+      </div>
+      <ul class="footer-links">
+        <li><a href="login.html" class="footer-link">Sign In</a></li>
+        <li><a href="register.html" class="footer-link">Register</a></li>
+        <li><a href="forgot-password.html" class="footer-link">Password Recovery</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

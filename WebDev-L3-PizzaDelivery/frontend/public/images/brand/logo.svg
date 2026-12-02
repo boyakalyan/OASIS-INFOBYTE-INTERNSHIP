@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" fill="none">
+  <rect width="48" height="48" y="2" rx="12" fill="#E53935"/>
+  <path d="M24 9.5L40 38C35 41 29.8 42.5 24 42.5C18.2 42.5 13 41 8 38L24 9.5Z" fill="#FFFDF8"/>
+  <path d="M10 34.4C14.4 37.1 19.1 38.4 24 38.4C28.9 38.4 33.6 37.1 38 34.4L40 38C35 41 29.8 42.5 24 42.5C18.2 42.5 13 41 8 38L10 34.4Z" fill="#F4B942"/>
+  <circle cx="24" cy="22.5" r="2.6" fill="#E53935"/>
+  <circle cx="19.2" cy="30" r="2.2" fill="#E53935"/>
+  <circle cx="28.8" cy="29" r="2.2" fill="#B92F2B"/>
+  <text x="60" y="28" fill="#242424" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.03em">ZAAP</text>
+  <text x="124" y="28" fill="#E53935" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.03em">PIZZA</text>
+  <text x="61" y="42" fill="#77716B" font-family="'DM Sans', sans-serif" font-weight="600" font-size="9.5" letter-spacing="0.16em">DESI CRAFTED · HOT &amp; FRESH</text>
+</svg>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter &mdash; OASIS INFOBYTE Level 1 Task 3</title>
+  <meta name="description" content="Accurate, modern, and beautiful Temperature Converter for Celsius, Fahrenheit, and Kelvin with real-time visual thermometer and physical boundary validation. OASIS INFOBYTE Web Development Internship Level 1 Task 3." />
+  <meta name="theme-color" content="#F0F9FF" />
+
+  <!-- Google Fonts: Space Grotesk (Brand & Display), Plus Jakarta Sans (UI), JetBrains Mono (Math/Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-theme">
+  <!-- Accessibility Skip Link -->
+  <a href="#converter-section" class="skip-link">Skip to temperature converter</a>
+
+  <!-- Ambient Subtle Thermal Background Wave -->
+  <div class="ambient-thermal-bg" aria-hidden="true">
+    <div class="thermal-wave wave-1"></div>
+    <div class="thermal-wave wave-2"></div>
+  </div>
+
+  <!-- ========================================================
+       HEADER & NAVIGATION
+       ======================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <a href="#hero" class="brand-badge" aria-label="Temperature Converter Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">TEMPERA</span>
+          <span class="brand-subtitle">CONVERTER</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Capsule -->
+      <nav class="nav-capsule" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#converter-section" class="nav-link is-active">Converter</a></li>
+          <li><a href="#presets-section" class="nav-link">Presets</a></li>
+          <li><a href="#scales-section" class="nav-link">Scales Guide</a></li>
+          <li><a href="#history-section" class="nav-link">History</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Utilities & Internship Identifier -->
+      <div class="header-utilities">
+        <div class="internship-header-badge" aria-label="Internship Track and Task">
+          <span class="internship-org">OASIS INFOBYTE</span>
+          <span class="internship-task">LEVEL 1 &middot; TASK 3</span>
+        </div>
+
+        <button type="button" id="mobileMenuBtn" class="mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="brand-badge">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+            </svg>
+          </span>
+          <span class="brand-name">TEMPERA</span>
+        </div>
+        <button type="button" id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close navigation menu">&times;</button>
+      </div>
+      <ul class="drawer-nav-list">
+        <li><a href="#converter-section" class="drawer-nav-link">Converter Studio</a></li>
+        <li><a href="#presets-section" class="drawer-nav-link">Quick Presets</a></li>
+        <li><a href="#scales-section" class="drawer-nav-link">Scales Guide</a></li>
+        <li><a href="#history-section" class="drawer-nav-link">Conversion History</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <p class="drawer-sub">OASIS INFOBYTE &middot; Level 1 Task 3</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MAIN APPLICATION
+       ======================================================== -->
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span class="badge-accent">OASIS INFOBYTE</span>
+          <span class="badge-text">LEVEL 1 &middot; TASK 3</span>
+        </div>
+        <h1 class="hero-headline">
+          Temperature, <span class="highlight-cyan">converted beautifully.</span>
+        </h1>
+        <p class="hero-subtext">
+          Simple, accurate and instant temperature conversions across Celsius, Fahrenheit, and Kelvin with interactive visual thermometer and certified mathematical formulas.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN CONVERTER SECTION -->
+    <section class="converter-section" id="converter-section">
+      <div class="container converter-container">
+        
+        <div class="converter-grid-layout">
+          
+          <!-- LEFT / MAIN CONVERTER CARD -->
+          <div class="converter-card" id="mainConverterCard">
+            <div class="card-header">
+              <div class="card-header-left">
+                <span class="card-kicker">PRECISION STUDIO</span>
+                <h2 class="card-title">Temperature Converter</h2>
+              </div>
+              <div class="card-header-right">
+                <span class="precision-badge">2 Decimal Precision</span>
+              </div>
+            </div>
+
+            <!-- Form -->
+            <form id="converterForm" class="converter-form" novalidate>
+              
+              <!-- Value Input Row -->
+              <div class="form-group-value">
+                <label for="tempInput" class="input-label">
+                  <span>Enter Temperature Value</span>
+                  <span class="label-helper" id="inputLimitHint">Min: -273.15 &deg;C</span>
+                </label>
+
+                <div class="input-wrapper" id="inputWrapper">
+                  <span class="input-prefix-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                    </svg>
+                  </span>
+                  <input
+                    type="number"
+                    step="any"
+                    id="tempInput"
+                    name="temperature"
+                    class="temp-input"
+                    placeholder="e.g. 100"
+                    autocomplete="off"
+                    required
+                    aria-describedby="inputLimitHint validationNotice"
+                  />
+                  <button type="button" id="clearInputBtn" class="clear-input-btn" aria-label="Clear input field" title="Clear input">
+                    &times;
+                  </button>
+                  <span class="active-unit-symbol" id="inputUnitSymbol">&deg;C</span>
+                </div>
+              </div>
+
+              <!-- Unit Selectors & Swap Row -->
+              <div class="unit-selectors-row">
+                <!-- From Unit -->
+                <div class="select-col">
+                  <label for="fromUnit" class="select-label">From Unit</label>
+                  <div class="select-wrapper">
+                    <select id="fromUnit" name="fromUnit" class="unit-select" aria-label="Source temperature unit">
+                      <option value="C" selected>Celsius (&deg;C)</option>
+                      <option value="F">Fahrenheit (&deg;F)</option>
+                      <option value="K">Kelvin (K)</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Swap Button -->
+                <div class="swap-col">
+                  <button
+                    type="button"
+                    id="swapUnitsBtn"
+                    class="swap-btn"
+                    aria-label="Swap source and target temperature units"
+                    title="Swap units"
+                  >
+                    <svg class="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="17 1 21 5 17 9"></polyline>
+                      <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                      <polyline points="7 23 3 19 7 15"></polyline>
+                      <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- To Unit -->
+                <div class="select-col">
+                  <label for="toUnit" class="select-label">To Unit</label>
+                  <div class="select-wrapper">
+                    <select id="toUnit" name="toUnit" class="unit-select" aria-label="Target temperature unit">
+                      <option value="C">Celsius (&deg;C)</option>
+                      <option value="F" selected>Fahrenheit (&deg;F)</option>
+                      <option value="K">Kelvin (K)</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- In-App Validation Notice Banner -->
+              <div id="validationNotice" class="validation-notice" role="alert" aria-live="assertive" style="display: none;">
+                <span class="notice-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </span>
+                <p id="validationMessage" class="notice-text"></p>
+              </div>
+
+              <!-- Form Action Buttons -->
+              <div class="form-actions-row">
+                <button type="submit" id="convertBtn" class="btn-convert">
+                  <span>Convert Temperature</span>
+                  <kbd class="key-hint">Enter</kbd>
+                </button>
+                <button type="button" id="resetBtn" class="btn-reset">
+                  <span>Reset</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- CONVERSION RESULT STAGE -->
+            <div class="result-stage" id="resultStage">
+              <div class="result-header">
+                <div class="result-label-row">
+                  <span class="result-kicker">CONVERSION RESULT</span>
+                  <span id="thermalStateBadge" class="thermal-badge badge-boiling">Water Boiling Point</span>
+                </div>
+                <button type="button" id="copyResultBtn" class="copy-result-btn" title="Copy result to clipboard" aria-label="Copy result">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copyBtnText">Copy</span>
+                </button>
+              </div>
+
+              <div class="result-body">
+                <div class="result-display-row">
+                  <span id="resultValue" class="result-number">212</span>
+                  <span id="resultUnit" class="result-unit-symbol">&deg;F</span>
+                </div>
+                <p id="resultSentence" class="result-sentence">
+                  100 &deg;C is equivalent to exactly 212 &deg;F
+                </p>
+              </div>
+
+              <!-- Formula Box -->
+              <div class="formula-info-card" id="formulaCard">
+                <div class="formula-header">
+                  <span class="formula-tag">ACTIVE CONVERSION FORMULA</span>
+                  <span id="formulaName" class="formula-name">Celsius to Fahrenheit Formula</span>
+                </div>
+                <div class="formula-equation" id="formulaEquation">
+                  &deg;F = (&deg;C &times; 9/5) + 32
+                </div>
+                <div class="formula-substitution" id="formulaSubstitution">
+                  Calculation: (100 &times; 9/5) + 32 = 180 + 32 = 212 &deg;F
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT / INTERACTIVE THERMOMETER VISUALIZER -->
+          <div class="thermometer-card" id="thermometerCard">
+            <div class="card-header">
+              <span class="card-kicker">LIVE THERMAL VISUALIZER</span>
+              <h3 class="card-title-sm">Thermodynamic Scale</h3>
+            </div>
+
+            <!-- Realistic Interactive SVG / CSS Thermometer -->
+            <div class="thermometer-visual-wrapper">
+              <div class="thermometer-graphic">
+                <!-- Glass Stem -->
+                <div class="thermometer-glass">
+                  <!-- Graduation Ticks -->
+                  <div class="thermometer-ticks">
+                    <div class="tick-mark" style="bottom: 95%;"><span>100&deg;C</span></div>
+                    <div class="tick-mark" style="bottom: 75%;"><span>50&deg;C</span></div>
+                    <div class="tick-mark" style="bottom: 60%;"><span>25&deg;C</span></div>
+                    <div class="tick-mark" style="bottom: 40%;"><span>0&deg;C</span></div>
+                    <div class="tick-mark" style="bottom: 20%;"><span>-50&deg;C</span></div>
+                    <div class="tick-mark" style="bottom: 5%;"><span>-273&deg;C</span></div>
+                  </div>
+                  <!-- Active Fluid Column -->
+                  <div class="mercury-track">
+                    <div class="mercury-fluid" id="mercuryFluid" style="height: 78%;"></div>
+                  </div>
+                </div>
+                <!-- Glass Bulb Base -->
+                <div class="thermometer-bulb">
+                  <div class="bulb-fluid" id="bulbFluid"></div>
+                </div>
+              </div>
+
+              <!-- Real-time Thermal Telemetry Display -->
+              <div class="thermometer-telemetry">
+                <div class="telemetry-box">
+                  <span class="telemetry-label">Equivalent in Celsius</span>
+                  <span class="telemetry-value" id="celsiusReading">100 &deg;C</span>
+                </div>
+                <div class="telemetry-box">
+                  <span class="telemetry-label">Thermal Classification</span>
+                  <span class="telemetry-tag" id="thermalTag">Boiling State</span>
+                </div>
+                <div class="telemetry-box">
+                  <span class="telemetry-label">Physical State</span>
+                  <p class="telemetry-desc" id="thermalDesc">Vaporization threshold at standard atmospheric pressure (1 atm).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- QUICK PRESETS SECTION -->
+        <div class="presets-card" id="presets-section">
+          <div class="section-title-row">
+            <div>
+              <span class="section-kicker">BENCHMARK SHORTCUTS</span>
+              <h3 class="presets-heading">Quick Temperature Presets</h3>
+            </div>
+            <span class="presets-hint">Click any preset to load &amp; calculate</span>
+          </div>
+
+          <div class="presets-grid">
+            <!-- 1. Freezing Point -->
+            <button type="button" class="preset-pill" data-value="0" data-from="C" data-to="F">
+              <span class="preset-icon">&#10052;</span>
+              <div class="preset-info">
+                <span class="preset-title">Freezing Point</span>
+                <span class="preset-val">0 &deg;C &rarr; 32 &deg;F</span>
+              </div>
+            </button>
+
+            <!-- 2. Room Temperature -->
+            <button type="button" class="preset-pill" data-value="25" data-from="C" data-to="F">
+              <span class="preset-icon">&#127807;</span>
+              <div class="preset-info">
+                <span class="preset-title">Room Temperature</span>
+                <span class="preset-val">25 &deg;C &rarr; 77 &deg;F</span>
+              </div>
+            </button>
+
+            <!-- 3. Body Temperature -->
+            <button type="button" class="preset-pill" data-value="37" data-from="C" data-to="F">
+              <span class="preset-icon">&#129658;</span>
+              <div class="preset-info">
+                <span class="preset-title">Body Temperature</span>
+                <span class="preset-val">37 &deg;C &rarr; 98.6 &deg;F</span>
+              </div>
+            </button>
+
+            <!-- 4. Boiling Point -->
+            <button type="button" class="preset-pill" data-value="100" data-from="C" data-to="F">
+              <span class="preset-icon">&#9832;</span>
+              <div class="preset-info">
+                <span class="preset-title">Boiling Point</span>
+                <span class="preset-val">100 &deg;C &rarr; 212 &deg;F</span>
+              </div>
+            </button>
+
+            <!-- 5. Dry Ice Sublimation -->
+            <button type="button" class="preset-pill" data-value="-78.5" data-from="C" data-to="K">
+              <span class="preset-icon">&#129482;</span>
+              <div class="preset-info">
+                <span class="preset-title">Dry Ice Sublimation</span>
+                <span class="preset-val">-78.5 &deg;C &rarr; 194.65 K</span>
+              </div>
+            </button>
+
+            <!-- 6. Absolute Zero -->
+            <button type="button" class="preset-pill" data-value="0" data-from="K" data-to="C">
+              <span class="preset-icon">&#127756;</span>
+              <div class="preset-info">
+                <span class="preset-title">Absolute Zero</span>
+                <span class="preset-val">0 K &rarr; -273.15 &deg;C</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- RECENT CONVERSION HISTORY -->
+        <div class="history-card" id="history-section">
+          <div class="history-header">
+            <div class="history-header-left">
+              <span class="section-kicker">SESSION LOG</span>
+              <h3 class="history-heading">Recent Conversions</h3>
+            </div>
+            <button type="button" id="clearHistoryBtn" class="clear-history-btn" title="Clear conversion history">
+              Clear History
+            </button>
+          </div>
+
+          <ul id="historyList" class="history-list" aria-label="Recent temperature conversions">
+            <li class="history-empty">No recent conversions recorded yet. Convert a temperature above to begin logging.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCIENTIFIC SCALES GUIDE SECTION -->
+    <section class="scales-section" id="scales-section">
+      <div class="container scales-container">
+        <div class="section-badge">THERMAL METROLOGY</div>
+        <h2 class="section-title">The Three Standard Temperature Scales</h2>
+        <p class="section-desc">
+          Scientific definitions, physical reference points, and mathematical calibration of Celsius, Fahrenheit, and Kelvin.
+        </p>
+
+        <div class="scales-grid">
+          <!-- Scale 1: Celsius -->
+          <article class="scale-card">
+            <div class="scale-card-header">
+              <span class="scale-symbol">&deg;C</span>
+              <span class="scale-standard">METRIC / SI DERIVED</span>
+            </div>
+            <h3 class="scale-name">Celsius Scale</h3>
+            <p class="scale-meta">Anders Celsius (1742)</p>
+            <p class="scale-text">
+              Calibrated on the fundamental phase transitions of pure water at 1 standard atmosphere: 0&deg;C for freezing and 100&deg;C for boiling. Widely adopted globally for weather, industry, and daily sciences.
+            </p>
+            <div class="scale-points">
+              <div class="point-row">
+                <span class="point-lbl">Absolute Zero</span>
+                <span class="point-val">-273.15 &deg;C</span>
+              </div>
+              <div class="point-row">
+                <span class="point-lbl">Freezing Point</span>
+                <span class="point-val">0.00 &deg;C</span>
+              </div>
+              <div class="point-row">
+                <span class="point-lbl">Boiling Point</span>
+                <span class="point-val">100.00 &deg;C</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scale 2: Fahrenheit -->
+          <article class="scale-card">
+            <div class="scale-card-header">
+              <span class="scale-symbol">&deg;F</span>
+              <span class="scale-standard">US CUSTOMARY / IMPERIAL</span>
+            </div>
+            <h3 class="scale-name">Fahrenheit Scale</h3>
+            <p class="scale-meta">Daniel Gabriel Fahrenheit (1724)</p>
+            <p class="scale-text">
+              Calibrated historically using equal parts ice, water, and ammonium chloride salt. Offers finer degree resolution for ambient meteorological tracking without requiring decimals in day-to-day weather.
+            </p>
+            <div class="scale-points">
+              <div class="point-row">
+                <span class="point-lbl">Absolute Zero</span>
+                <span class="point-val">-459.67 &deg;F</span>
+              </div>
+              <div class="point-row">
+                <span class="point-lbl">Freezing Point</span>
+                <span class="point-val">32.00 &deg;F</span>
+              </div>
+              <div class="point-row">
+                <span class="point-lbl">Boiling Point</span>
+                <span class="point-val">212.00 &deg;F</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scale 3: Kelvin -->
+          <article class="scale-card">
+            <div class="scale-card-header">
+              <span class="scale-symbol">K</span>
+              <span class="scale-standard">SI BASE UNIT</span>
+            </div>
+            <h3 class="scale-name">Kelvin Scale</h3>
+            <p class="scale-meta">William Thomson, Lord Kelvin (1848)</p>
+            <p class="scale-text">
+              The thermodynamic absolute temperature scale where 0 K represents absolute zero&mdash;the physical state where thermal kinetic motion of particles reaches minimum. Never written with a degree (&deg;) symbol.
+            </p>
+            <div class="scale-points">
+              <div class="point-row">
+                <span class="point-lbl">Absolute Zero</span>
+                <span class="point-val">0 K</span>
+              </div>
+              <div class="point-row">
+                <span class="point-lbl">Freezing Point</span>
+                <span class="point-val">273.15 K</span>
+              </div>
+              <div class="point-row">
+                <span class="point-lbl">Boiling Point</span>
+                <span class="point-val">373.15 K</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULA REFERENCE CHEATSHEET SECTION -->
+    <section class="formula-cheatsheet-section">
+      <div class="container">
+        <div class="cheatsheet-card">
+          <div class="cheatsheet-header">
+            <span class="section-kicker">EXACT MATHEMATICAL EQUATIONS</span>
+            <h3 class="cheatsheet-title">All Six Conversion Formulas</h3>
+          </div>
+          <div class="formulas-grid">
+            <div class="formula-box">
+              <span class="box-label">Celsius &rarr; Fahrenheit</span>
+              <code>&deg;F = (&deg;C &times; 9/5) + 32</code>
+            </div>
+            <div class="formula-box">
+              <span class="box-label">Fahrenheit &rarr; Celsius</span>
+              <code>&deg;C = (&deg;F &minus; 32) &times; 5/9</code>
+            </div>
+            <div class="formula-box">
+              <span class="box-label">Celsius &rarr; Kelvin</span>
+              <code>K = &deg;C + 273.15</code>
+            </div>
+            <div class="formula-box">
+              <span class="box-label">Kelvin &rarr; Celsius</span>
+              <code>&deg;C = K &minus; 273.15</code>
+            </div>
+            <div class="formula-box">
+              <span class="box-label">Fahrenheit &rarr; Kelvin</span>
+              <code>K = (&deg;F &minus; 32) &times; 5/9 + 273.15</code>
+            </div>
+            <div class="formula-box">
+              <span class="box-label">Kelvin &rarr; Fahrenheit</span>
+              <code>&deg;F = (K &minus; 273.15) &times; 9/5 + 32</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Main JavaScript Application -->
+
+  <!-- Main JavaScript Application -->
+  <script src="script.js"></script>
+</body>
+</html>

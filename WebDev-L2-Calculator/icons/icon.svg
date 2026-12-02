@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  
+  <g transform="translate(24, 24)">
+    <!-- Chassis -->
+    <rect x="0" y="0" width="464" height="464" rx="102" fill="#18191C" stroke="#2E3037" stroke-width="4"/>
+    <!-- Recessed Display Strip -->
+    <rect x="64.96000000000001" y="60.32" width="334.08" height="88.16" rx="25.52" fill="#111214" stroke="#25262C" stroke-width="2"/>
+    <circle cx="357.28000000000003" cy="104.4" r="11.600000000000001" fill="#D4B475"/>
+
+    <!-- 2x2 Key Grid -->
+    <!-- Top-Left: Plus -->
+    <rect x="64.96000000000001" y="180.96" width="150.8" height="97.44" rx="25.52" fill="#232429" stroke="#303239" stroke-width="2"/>
+    <path d="M 140.35999999999999 211.12 V 248.24 M 121.80000000000001 229.68 H 158.92000000000002" stroke="#F2EFE9" stroke-width="15" stroke-linecap="round"/>
+
+    <!-- Top-Right: Minus -->
+    <rect x="248.24" y="180.96" width="150.8" height="97.44" rx="25.52" fill="#25221E" stroke="#3D362D" stroke-width="2"/>
+    <path d="M 303.92 229.68 H 343.36" stroke="#D4B475" stroke-width="15" stroke-linecap="round"/>
+
+    <!-- Bottom-Left: Multiply -->
+    <rect x="64.96000000000001" y="303.92" width="150.8" height="97.44" rx="25.52" fill="#232429" stroke="#303239" stroke-width="2"/>
+    <path d="M 125.28 337.792 L 155.44 367.952 M 155.44 337.792 L 125.28 367.952" stroke="#F2EFE9" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Bottom-Right: Champagne Gold Equals -->
+    <rect x="248.24" y="303.92" width="150.8" height="97.44" rx="25.52" fill="#D4B475" stroke="#E4C98E" stroke-width="2"/>
+    <path d="M 302.992 342.432 H 344.288 M 302.992 364.24 H 344.288" stroke="#14120F" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>
